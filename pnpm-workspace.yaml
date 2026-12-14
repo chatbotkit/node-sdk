@@ -21,23 +21,6 @@ packages:
 # ScopeManager.addGlobals. Keep the last ESLint 9 release explicit meanwhile.
 allowedDeprecatedVersions:
   eslint: 9.39.5
-
-# These security-release packages are newer than the normal 30-day supply-chain
-# quarantine and are explicitly allowed so every Next.js example can resolve
-# the patched 16.3.3 runtime.
-minimumReleaseAgeExclude:
-  - '@next/env@16.3.3'
-  - '@next/eslint-plugin-next@16.3.3'
-  - '@next/swc-darwin-arm64@16.3.3'
-  - '@next/swc-darwin-x64@16.3.3'
-  - '@next/swc-linux-arm64-gnu@16.3.3'
-  - '@next/swc-linux-arm64-musl@16.3.3'
-  - '@next/swc-linux-x64-gnu@16.3.3'
-  - '@next/swc-linux-x64-musl@16.3.3'
-  - '@next/swc-win32-arm64-msvc@16.3.3'
-  - '@next/swc-win32-x64-msvc@16.3.3'
-  - 'eslint-config-next@16.3.3'
-  - 'next@16.3.3'
 minimumReleaseAgeExcludePrune: true
 
 # Dependency build scripts
@@ -53,3 +36,26 @@ allowBuilds:
   tree-sitter: false
   tree-sitter-json: false
   unrs-resolver: false
+
+overrides:
+  # Security batch 2026-12-14: high/critical advisories with a same-major
+  # patch at least 30 days old (see the PR for the advisory list)
+  'body-parser@>=1.0.0 <1.20.9': 1.20.9
+  'brace-expansion@>=1.0.0 <1.1.20': 1.1.20
+  'brace-expansion@>=2.0.0 <2.1.6': 2.1.6
+  'brace-expansion@>=5.0.0 <5.0.11': 5.0.11
+  'browserslist@>=4.0.0 <4.28.7': 4.28.7
+  'flatted@>=3.0.0 <3.4.2': 3.4.2
+  'js-yaml@>=3.0.0 <3.15.2': 3.15.2
+  'js-yaml@>=4.0.0 <4.3.2': 4.3.2
+  'lodash@>=4.0.0 <4.18.1': 4.18.1
+  'markdown-it@>=14.0.0 <14.3.3': 14.3.3
+  'minimatch@>=9.0.0 <9.0.7': 9.0.7
+  'nanoid@>=3.0.0 <3.3.18': 3.3.18
+  'path-to-regexp@>=0.1.0 <0.1.13': 0.1.13
+  'picomatch@>=2.0.0 <2.3.2': 2.3.2
+  'picomatch@>=4.0.0 <4.0.4': 4.0.4
+  'preact@>=10.0.0 <10.27.3': 10.27.3
+  'proxy-addr@>=2.0.0 <2.0.8': 2.0.8
+  'shell-quote@>=1.0.0 <1.11.0': 1.11.0
+  'source-map-js@>=1.0.0 <1.2.2': 1.2.2
