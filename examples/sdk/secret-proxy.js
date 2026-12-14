@@ -17,9 +17,14 @@ dotenv.config()
  *   - If you don't reference the secret anywhere, it is added automatically as
  *     `Authorization: Bearer <secret>`.
  *   - To place it yourself, use the `${SECRET_DEFAULT}` placeholder, e.g.
- *     `headers: { 'x-api-key': '${SECRET_DEFAULT}' }`.
+ *     `headers: { 'x-api-key': '${SECRET_DEFAULT}' }` (not for a platform
+ *     connection, which must stay in `Authorization`).
  *
- * Set CHATBOTKIT_SECRET_ID to a secret that holds, for example, a GitHub token.
+ * Only secrets with a bound destination can be proxied for now: a secret with a
+ * resource URL (sent only to that origin) or a platform connection (placed
+ * only in the `Authorization` header). Other secrets are refused with 403.
+ *
+ * Set CHATBOTKIT_SECRET_ID to, for example, a GitHub platform connection.
  */
 async function main() {
   const client = new ChatBotKit({
@@ -52,9 +57,10 @@ async function main() {
   console.log(`authenticated as ${user.login} (${user.name ?? 'n/a'})`)
 
   // A write request with a body. Here the secret is placed explicitly with the
-  // ${SECRET_DEFAULT} placeholder instead of relying on auto-injection - the same
-  // placeholder works in any header (e.g. 'x-api-key') for APIs that expect the
-  // credential somewhere other than Authorization. Note the single quotes: the
+  // ${SECRET_DEFAULT} placeholder instead of relying on auto-injection - for a
+  // secret with a resource URL the same placeholder works in any header (e.g.
+  // 'x-api-key'); a platform connection must stay in Authorization. Note the
+  // single quotes: the
   // placeholder is a literal string resolved server-side, not a JS template.
   const created = await client.secret.proxy(secretId, {
     method: 'POST',
