@@ -22,7 +22,12 @@ dotenv.config()
  * account. Send them there; once they return, the same call succeeds. (A direct
  * `secret.proxy`/`secret.mint` raises the same error for shared secrets.)
  *
- * Set CHATBOTKIT_SECRET_ID to a personal secret.
+ * Only secrets with a bound destination can be proxied for now: a secret with a
+ * resource URL (sent only to that origin) or a platform connection (placed
+ * only in the `Authorization` header). Other secrets are refused with 403.
+ *
+ * Set CHATBOTKIT_SECRET_ID to a personal secret, for example a GitHub platform
+ * connection.
  */
 async function main() {
   const client = new ChatBotKit({

@@ -20,14 +20,14 @@
     "@chatbotkit/nextauth": "workspace:*",
     "@chatbotkit/react": "workspace:*",
     "@chatbotkit/sdk": "workspace:*",
-    "next": "^16.3.3",
+    "next": "^16.4.6",
     "next-auth": "^4.24.15",
     "react": "^19.2.8",
     "react-dom": "^19.2.8"
   },
   "devDependencies": {
     "eslint": "^9.0.0",
-    "eslint-config-next": "^16.3.3",
+    "eslint-config-next": "^16.4.6",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
     "rimraf": "^5.0.5"
   }
